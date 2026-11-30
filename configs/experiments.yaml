@@ -1,0 +1,20 @@
+# Select only the profiles you need. No automatic full combinatorial grid.
+experiment_name: v2_core_comparison
+seeds: [42]
+modes:
+  - random_only
+  - coverage_only
+  - residual_only
+  - random_residual
+  - coverage_residual
+  - random_gate
+  - coverage_gate
+# Optional overrides shared by every run, e.g.:
+# overrides:
+#   selection: {max_new_images_per_class: 20}
+#   checkpoints: {mode: auto, target_intervals: 4}
+#   augmentation: {enabled: true, count: 30}
+overrides: {}
+# Optional per-mode overrides can independently change residual, coverage or PCA Gate metrics.
+# e.g. coverage_residual: {residual_gate: {metric: p90}}
+mode_overrides: {}

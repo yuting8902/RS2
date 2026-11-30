@@ -1,0 +1,31 @@
+# Optional research grid: Stage 1 Mean / Top-K / Tail-Aware under no Gate and 2 Gates.
+experiment_name: v2_coverage_score_ablation
+seeds: [42]
+profiles:
+  - name: A2_mean
+    mode: coverage_only
+    overrides: {stage1: {score: mean}}
+  - name: A2_topk
+    mode: coverage_only
+    overrides: {stage1: {score: topk, topk_fraction: 0.10}}
+  - name: A2_tail
+    mode: coverage_only
+    overrides: {stage1: {score: tail_aware, tail_gamma: 1.0}}
+  - name: B2_mean
+    mode: coverage_residual
+    overrides: {stage1: {score: mean}}
+  - name: B2_topk
+    mode: coverage_residual
+    overrides: {stage1: {score: topk, topk_fraction: 0.10}}
+  - name: B2_tail
+    mode: coverage_residual
+    overrides: {stage1: {score: tail_aware, tail_gamma: 1.0}}
+  - name: C2_mean
+    mode: coverage_gate
+    overrides: {stage1: {score: mean}}
+  - name: C2_topk
+    mode: coverage_gate
+    overrides: {stage1: {score: topk, topk_fraction: 0.10}}
+  - name: C2_tail
+    mode: coverage_gate
+    overrides: {stage1: {score: tail_aware, tail_gamma: 1.0}}

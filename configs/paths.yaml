@@ -1,0 +1,23 @@
+# EDIT these paths on the company server. Independent selector; does not import SubspaceAD_ .
+model:
+  dino_repo_path: /workspace/Venessa/dinov2
+  dino_weight_path: /workspace/model_weight/dinov2_vitl14_reg4_pretrain.pth
+  anomalyvfm_ckpt: /workspace/Venessa/AnomalyVFM_/pretrained_models/anomalyvfm_dinov2.pkl
+data:
+  initial_train_root: /workspace/data/develop
+  candidate_root: /workspace/data/candidates
+  # Separate trusted normal images; use class1/good or class1/val/good per reference_subdir
+  reference_good_root: /workspace/data/R_good
+  reference_subdir: good
+  # Optional independent of R_good; typically /workspace/data/develop/class1/val/good
+  validation_good_root: /workspace/data/develop
+  validation_good_subdir: val/good
+  initial_subdir: train/good
+  classes: auto
+  label_manifest: null
+  # Enable ONLY if every candidate is independently verified normal.
+  assume_candidates_verified_good: false
+output:
+  root: ./outputs
+  cache_root: ./cache
+  image_export: copy  # copy | symlink

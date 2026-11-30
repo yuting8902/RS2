@@ -1,0 +1,69 @@
+# RepresentativeSelection v2 — independent of SubspaceAD_ runtime
+experiment:
+  seed: 42
+  run_name: v2_single_run
+selection:
+  mode: coverage_gate  # random_only,coverage_only,residual_only,random_residual,coverage_residual,random_gate,coverage_gate (two_stage alias)
+  max_new_images_per_class: 8  # additional accepted images incl. bootstrap
+  resume: true
+feature:
+  variant: a1_adapted_final
+  image_size: 672
+  cache_dtype: float32
+  inference_batch_size: 1
+augmentation:
+  enabled: false          # PCA training statistics ONLY; coverage and evaluated images remain original
+  count: 30               # ignored when enabled=false
+  method: rotate
+  seed: 42
+  cache_policy: accepted_only  # accepted_only | persistent
+pca:
+  mode: fixed             # fixed | explained_variance
+  fixed_dim: 600
+  explained_variance: 0.99
+  whiten: false
+  drop_k: 0
+  eigen_device: auto
+bootstrap:
+  enabled: auto
+  method: random          # random | coverage
+  min_images: 3
+stage1:
+  score: mean             # mean | topk | tail_aware
+  topk_fraction: 0.10
+  tail_gamma: 1.0
+  compute_device: auto
+  compute_dtype: float16
+  reference_chunk_size: 2048
+  candidate_chunk_size: 2304
+  cache_mode: auto        # auto | precompute | stream
+  disk_budget_gib: 48
+  stop_epsilon: null
+  monitor_self_coverage: true
+stage2:                 # v1-compatible PCA Improvement Gate config
+  gate_metric: mean       # mean | p90 | high_error_ratio
+  delta_min: 0.0001
+  ratio_quantile: 0.95
+  ratio_threshold: null
+  min_reference_images: 1
+  reject_if_worse_p95_fraction: null
+residual_gate:
+  metric: mean            # mean | p90 | high_error_ratio
+  threshold_policy: initial_quantile  # initial_quantile | dynamic_quantile
+  acceptance_quantile: 0.75
+  high_error_patch_quantile: 0.95
+  high_error_patch_threshold: null
+  min_calibration_candidates: 2
+checkpoints:
+  mode: auto             # auto | interval | explicit
+  target_intervals: 4
+  interval: 2
+  values: [0, 2, 4, 6, 8]
+  export_training_snapshots: true
+  export_final_actual: true
+pca_evaluation:
+  enabled: true
+  metric: mean
+  ratio_quantile: 0.95
+output:
+  export_on_every_checkpoint: false

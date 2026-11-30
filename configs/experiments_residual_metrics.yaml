@@ -1,0 +1,24 @@
+# Optional research grid: B1/B2 Residual Gate Metric ablation (6 configurations)
+experiment_name: v2_residual_metric_ablation
+seeds: [42]
+overrides:
+  selection: {max_new_images_per_class: 8}
+profiles:
+  - name: B1_mean
+    mode: random_residual
+    overrides: {residual_gate: {metric: mean}}
+  - name: B1_p90
+    mode: random_residual
+    overrides: {residual_gate: {metric: p90}}
+  - name: B1_ratio
+    mode: random_residual
+    overrides: {residual_gate: {metric: high_error_ratio}}
+  - name: B2_mean
+    mode: coverage_residual
+    overrides: {residual_gate: {metric: mean}}
+  - name: B2_p90
+    mode: coverage_residual
+    overrides: {residual_gate: {metric: p90}}
+  - name: B2_ratio
+    mode: coverage_residual
+    overrides: {residual_gate: {metric: high_error_ratio}}
