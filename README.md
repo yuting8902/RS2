@@ -222,3 +222,8 @@ python scripts/benchmark_coverage.py --device cuda
 `Stage1` 預設 FP16 CUDA GEMM + FP32 Max-Similarity Cache；支援 `precompute` 和 `stream`，但 **Stream 在大量候選時會非常慢**，若單一 Class 超過 750 張且自動選中 Stream，v1 的保護機制仍會阻止執行。5000 張「所有 Class 合計」和「單一 Class 5000 張」計算需求差距極大，請先跑 Dry Run 與 Benchmark，再決定 Chunk／SSD 策略。
 
 Cache 以內容及相關模型設定作為識別；修改 Config 裡的 Stage 1 Score 不需要重新提取 DINO Original Features 或重算 Max-Similarity（如資料集與特徵未變）。
+
+
+## v2.1 Multi-class combined training sets
+
+詳見 [README_MULTICLASS_zhTW.md](README_MULTICLASS_zhTW.md)。`run_experiments.py` 現在預設另外產生 `combined_training_sets/`、`combined_jobs.csv`，每個 mode/seed/K 都可以整份七類 Training Root 交給 Batch v2；所有選樣計算仍以 Class 為單位。

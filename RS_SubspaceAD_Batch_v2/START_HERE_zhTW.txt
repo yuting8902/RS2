@@ -1,0 +1,27 @@
+RepresentativeSelection v2.1 + RS_SubspaceAD_Batch v2 (Multi-class)
+===============================================================
+
+本包包含兩個彼此獨立的 Python 專案：
+  RepresentativeSelection_v2_1/  選樣、7-Class K 合併訓練集
+  RS_SubspaceAD_Batch_v2/      批次啟動原有 SubspaceAD_ + 匯入結果 + Macro/Micro 報表
+
+兩者皆不修改 /workspace/Venessa/SubspaceAD_ 原始碼。
+
+操作：
+1. 修改 RepresentativeSelection_v2_1/configs/paths.yaml 的資料/權重路徑。
+2. 在 RS 專案執行 `python scripts/smoke_test.py`。
+3. 在 RS 專案執行 `python scripts/run_experiments.py --dry-run` 預覽全部 Class。
+4. 在 RS 專案執行 `python scripts/run_experiments.py`。
+5. 檢查 outputs/v2_core_comparison/combined_jobs.csv，確認需要的 K 且 7 類都達成。
+6. 修改 RS_SubspaceAD_Batch_v2/subspacead_multiclass_config.json。
+7. 在 Batch 專案執行 `python batch_multiclass.py plan --experiment-root <EXPERIMENT_ROOT> --k all`。
+8. 在 Batch 專案執行 `python batch_multiclass.py run --experiment-root <EXPERIMENT_ROOT> --config subspacead_multiclass_config.json --k 8 --limit 1 --execute` 測一份。
+9. 再用 `--k all --execute` 執行剩餘工作。
+10. 在 Batch 專案執行 `python batch_multiclass.py analyze --experiment-root <EXPERIMENT_ROOT> --selector-root <RS_PROJECT_ROOT>`。
+
+完整說明：
+  RepresentativeSelection_v2_1/README_MULTICLASS_zhTW.md
+  RS_SubspaceAD_Batch_v2/README_MULTICLASS_zhTW.md
+
+已驗證：RS 36 項 CPU 測試、Batch 10 項 CPU / 模擬七類三篩測試。
+未驗證：H100 實體環境及真實 AnomalyVFM 權重、完整長時間 SubspaceAD 執行。

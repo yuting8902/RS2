@@ -17,6 +17,7 @@ from ..utils.config import load_configs, validate, _merge
 from ..runner.class_runner import run_class
 from ..evaluation.pca_eval import evaluate_checkpoints
 from ..utils.io import atomic_json, save_rows
+from rs_tools.combine import prepare as prepare_combined_training_sets
 
 
 def read_csv(path):
@@ -69,7 +70,7 @@ def plan(base, exp_cfg, classes=None):
     return specs
 
 
-def run_experiments(paths_file, config_file, experiment_file, *, classes=None, dry_run=False, no_resume=False):
+def run_experiments(paths_file, config_file, experiment_file, *, classes=None, dry_run=False, no_resume=False, no_combined=False):
     base = load_configs(paths_file,config_file)
     with Path(experiment_file).open(encoding='utf-8') as f:
         exp_cfg = yaml.safe_load(f) or {}
@@ -95,6 +96,14 @@ def run_experiments(paths_file, config_file, experiment_file, *, classes=None, d
         print('No model, features, or selection was run.')
         return exp_root
     exp_root.mkdir(parents=True,exist_ok=True)
+    previous_spec=exp_root/'experiment_spec.json'
+    if previous_spec.is_file():
+        old=json.loads(previous_spec.read_text(encoding='utf-8'))
+        if old.get('classes')!=all_classes:
+            raise ValueError('Existing experiment output has a DIFFERENT class set: '
+                             f'{old.get("classes")} vs {all_classes}. '
+                             'Use a new experiment_name for the seven-class run; '
+                             'do not mix single-class smoke tests and full-dataset results.')
     atomic_json(exp_root/'experiment_spec.json',{'experiment':exp_cfg,'classes':all_classes,
         'paths_config':str(Path(paths_file).resolve()),
         'selection_config':str(Path(config_file).resolve())})
@@ -172,4 +181,16 @@ def run_experiments(paths_file, config_file, experiment_file, *, classes=None, d
             'results_csv':'',  # Fill after independently running SubspaceAD_
             'status':'reuse_baseline' if reuse else 'pending_external_run'})
     save_rows(exp_root/'downstream_jobs.csv',jobs)
+    # In addition to v2's per-class snapshots, prepare ONE complete MVTec training
+    # root per (selection profile, seed, K). All classes still have independent PCA.
+    # The combined jobs are separate from the legacy per-class downstream_jobs.csv.
+    combined_cfg=exp_cfg.get('combined_training_sets',{})
+    if not no_combined and combined_cfg.get('enabled',True):
+        if not base.get('checkpoints',{}).get('export_training_snapshots',True):
+            raise ValueError('combined_training_sets requires checkpoints.export_training_snapshots=true')
+        method=combined_cfg.get('method','symlink')
+        combined=prepare_combined_training_sets(exp_root,method=method,execute=True)
+        done=sum(r['status']!='incomplete' for r in combined)
+        logging.info('Combined MVTec training roots ready: %d/%d; manifest=%s',
+                     done,len(combined),exp_root/'combined_jobs.csv')
     return exp_root

@@ -1,0 +1,8 @@
+mode,class_name,seed,k,results_csv
+random_only,class1,42,8,/workspace/my_7_results/result1/category_results.csv
+coverage_only,class1,42,8,/workspace/my_7_results/result2/category_results.csv
+residual_only,class1,42,8,/workspace/my_7_results/result3/category_results.csv
+random_residual,class1,42,8,/workspace/my_7_results/result4/category_results.csv
+coverage_residual,class1,42,8,/workspace/my_7_results/result5/category_results.csv
+random_gate,class1,42,8,/workspace/my_7_results/result6/category_results.csv
+coverage_gate,class1,42,8,/workspace/my_7_results/result7/category_results.csv

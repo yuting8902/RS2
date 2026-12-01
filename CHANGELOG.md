@@ -1,3 +1,12 @@
+## v2.1.0 — Combined Multi-class Output
+
+- 同一 Mode／Seed／K 自動合併完整多類 MVTec Training Root，輸出 `combined_jobs.csv`。
+- Class 不滿足指定 K 時標記 incomplete，不偽造滿額結果。
+- 支援 symlink／hardlink／copy，來源影像 SHA256 指紋檢查與相同 K0 baseline 安全共用。
+- 新增 `scripts/combine_snapshots.py`，能對舊版已完成選樣重新合併，不需重跑 DINO 或 Greedy。
+- 加入七類合併及原始選樣 Runner 的 CPU 端到端測試；不修改 Stage 1／Stage 2 演算法。
+- 配套的 RS_SubspaceAD_Batch v2 支援完整七類三篩、Macro/Micro、K 曲線。
+
 # RepresentativeSelection v2 — 變更摘要
 
 v2 由已提供的 `RepresentativeSelection_v1_complete.zip` 原始碼直接升級。

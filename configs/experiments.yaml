@@ -18,3 +18,9 @@ overrides: {}
 # Optional per-mode overrides can independently change residual, coverage or PCA Gate metrics.
 # e.g. coverage_residual: {residual_gate: {metric: p90}}
 mode_overrides: {}
+
+# New v2.1: prepare a FULL multi-class MVTec train root per profile/seed/K.
+# This does not call SubspaceAD and does not change any selection algorithm.
+combined_training_sets:
+  enabled: true
+  method: symlink         # symlink | hardlink | copy
